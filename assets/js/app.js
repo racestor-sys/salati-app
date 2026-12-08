@@ -203,10 +203,10 @@
       startCountdown();
       updateProgress();
       setStatus('تم تحديث المواقيت', 'ok');
-      if (els.locationLabel) {
-        const label = settings.locationLabel || (settings.mode === 'coords' ? 'موقعك الحالي' : `${settings.city}، ${settings.country}`);
-        els.locationLabel.textContent = label;
-      }
+      const label = settings.locationLabel || (settings.mode === 'coords' ? 'موقعك الحالي' : `${settings.city}، ${settings.country}`);
+      if (els.locationLabel) els.locationLabel.textContent = label;
+      const locSummary = document.getElementById('locationSummary');
+      if (locSummary) locSummary.textContent = `الموقع الحالي: ${label}`;
       scheduleNativePrayerNotifications();
     } catch (e) {
       console.error(e);
@@ -635,6 +635,34 @@
     if (els.notifCtaBtn) els.notifCtaBtn.addEventListener('click', requestNotificationPermission);
     if (els.bannerClose) els.bannerClose.addEventListener('click', () => { if (els.banner) els.banner.hidden = true; });
     if (els.detectLocationBtn) els.detectLocationBtn.addEventListener('click', detectLocation);
+    const toggleSettingsBtn = document.getElementById('toggleSettingsBtn');
+    if (toggleSettingsBtn && els.settingsForm) {
+      toggleSettingsBtn.addEventListener('click', () => {
+        const hidden = els.settingsForm.hasAttribute('hidden');
+        if (hidden) { els.settingsForm.removeAttribute('hidden'); toggleSettingsBtn.textContent = 'إخفاء'; }
+        else { els.settingsForm.setAttribute('hidden', ''); toggleSettingsBtn.textContent = 'تغيير الموقع'; }
+      });
+    }
+
+    // Quran modal
+    const quranModal = document.getElementById('quranModal');
+    const quranFrame = document.getElementById('quranFrame');
+    const quranUrl = 'https://www.pdfquran.com/download/arabic/standard1-quran.pdf';
+    const openQuran = () => {
+      if (quranFrame && !quranFrame.src) quranFrame.src = quranUrl;
+      if (quranModal) quranModal.hidden = false;
+    };
+    const closeQuran = () => { if (quranModal) quranModal.hidden = true; };
+    const openQuranBtn = document.getElementById('openQuranBtn');
+    const openQuranCover = document.getElementById('openQuranCover');
+    if (openQuranBtn) openQuranBtn.addEventListener('click', openQuran);
+    if (openQuranCover) openQuranCover.addEventListener('click', openQuran);
+    const quranClose = document.getElementById('quranClose');
+    const quranClose2 = document.getElementById('quranClose2');
+    const quranBackdrop = document.getElementById('quranBackdrop');
+    if (quranClose) quranClose.addEventListener('click', closeQuran);
+    if (quranClose2) quranClose2.addEventListener('click', closeQuran);
+    if (quranBackdrop) quranBackdrop.addEventListener('click', closeQuran);
 
     if (els.settingsForm) els.settingsForm.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -682,6 +710,17 @@
     syncSettingsUI();
     updateNotifUI();
     renderDate();
+
+    // اطلب إذن الإشعارات بشكل واضح عند أول فتح
+    setTimeout(() => {
+      const native = hasCapacitorNotifications();
+      if (native) {
+        requestNotificationPermission();
+      } else if ('Notification' in window && Notification.permission === 'default') {
+        showInAppBanner('فعّل الإشعارات ليصلك تذكير قبل كل صلاة وعند الأذان.', 'تفعيل الإشعارات', () => requestNotificationPermission());
+        if (els.notifCta) els.notifCta.hidden = false;
+      }
+    }, 1500);
 
     // First run: try auto location, else use defaults
     const hasSaved = !!localStorage.getItem('salati_settings');

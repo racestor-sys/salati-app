@@ -1136,3 +1136,11 @@ select.field-input { cursor: pointer; }
   .tasbih-tap{width:110px;height:110px;font-size:24px}
   .quran-cover{width:130px}
 }
+
+/* extra */
+.section-head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.btn-small{padding:8px 12px;font-size:13px}
+.modal-card-wide{max-width:980px;width:min(96vw,980px);text-align:right}
+.modal-head-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.modal-close-btn{background:transparent;border:none;font-size:30px;line-height:1;cursor:pointer;color:#556}
+.quran-frame{width:100%;height:min(72vh,760px);border:1px solid #e6ece9;border-radius:14px;background:#f8faf9}

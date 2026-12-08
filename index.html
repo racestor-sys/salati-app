@@ -95,11 +95,11 @@
           <p class="eyebrow">القرآن الكريم</p>
           <h3 class="section-title">افتح المصحف</h3>
           <p class="section-sub">اضغط على الصورة لفتح المصحف الشريف (PDF).</p>
-          <a class="btn-primary quran-open-btn" href="https://www.pdfquran.com/download/arabic/standard1-quran.pdf" target="_blank" rel="noopener">فتح المصحف PDF</a>
+          <button class="btn-primary quran-open-btn" id="openQuranBtn" type="button">فتح المصحف</button>
         </div>
-        <a class="quran-cover-link" href="https://www.pdfquran.com/download/arabic/standard1-quran.pdf" target="_blank" rel="noopener" aria-label="فتح المصحف">
+        <button class="quran-cover-link" id="openQuranCover" type="button" aria-label="فتح المصحف" style="border:none;background:transparent;padding:0;cursor:pointer">
           <img class="quran-cover" src="assets/images/quran.jpg" alt="المصحف الشريف">
-        </a>
+        </button>
       </div>
     </section>
 
@@ -134,11 +134,14 @@
     </section>
 
     <section class="card settings-section">
-      <div class="section-head">
-        <h3 class="section-title">الإعدادات والموقع</h3>
-        <p class="section-sub">حدد موقعك ليتم حساب مواقيت الصلاة بدقة.</p>
+      <div class="section-head section-head-row">
+        <div>
+          <h3 class="section-title">الموقع</h3>
+          <p class="section-sub" id="locationSummary">يتم تحديد موقعك تلقائيًا. اضغط "تغيير الموقع" فقط إذا احتجت.</p>
+        </div>
+        <button class="btn-secondary btn-small" id="toggleSettingsBtn" type="button">تغيير الموقع</button>
       </div>
-      <form id="settingsForm" class="settings-form">
+      <form id="settingsForm" class="settings-form" hidden>
         <div class="settings-grid">
           <div class="field">
             <label class="field-label" for="cityInput">المدينة</label>
@@ -187,6 +190,22 @@
       <p class="banner-text" id="bannerText"></p>
       <button class="banner-action" id="bannerAction" type="button" hidden></button>
       <button class="banner-close" id="bannerClose" type="button" aria-label="إغلاق">×</button>
+    </div>
+  </div>
+
+  <!-- Quran modal -->
+  <div class="modal" id="quranModal" hidden>
+    <div class="modal-backdrop" id="quranBackdrop"></div>
+    <div class="modal-card modal-card-wide" role="dialog" aria-modal="true">
+      <div class="modal-head-row">
+        <h3 class="modal-title" style="margin:0">المصحف الشريف</h3>
+        <button class="modal-close-btn" id="quranClose" type="button" aria-label="إغلاق">×</button>
+      </div>
+      <iframe id="quranFrame" class="quran-frame" src="" title="المصحف الشريف" loading="lazy"></iframe>
+      <div style="margin-top:10px;text-align:center;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <a class="btn-primary" id="quranNewTab" href="https://www.pdfquran.com/download/arabic/standard1-quran.pdf" target="_blank" rel="noopener">فتح في صفحة كاملة</a>
+        <button class="btn-secondary" id="quranClose2" type="button">إغلاق</button>
+      </div>
     </div>
   </div>
 
