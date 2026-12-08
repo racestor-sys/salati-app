@@ -647,7 +647,8 @@
     // Quran modal
     const quranModal = document.getElementById('quranModal');
     const quranFrame = document.getElementById('quranFrame');
-    const quranUrl = 'https://www.pdfquran.com/download/arabic/standard1-quran.pdf';
+    const isNative = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+    const quranUrl = isNative ? 'assets/quran/quran.pdf' : 'https://www.pdfquran.com/download/arabic/standard1-quran.pdf';
     const openQuran = () => {
       if (quranFrame && !quranFrame.src) quranFrame.src = quranUrl;
       if (quranModal) quranModal.hidden = false;

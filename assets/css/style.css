@@ -1144,3 +1144,30 @@ select.field-input { cursor: pointer; }
 .modal-head-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .modal-close-btn{background:transparent;border:none;font-size:30px;line-height:1;cursor:pointer;color:#556}
 .quran-frame{width:100%;height:min(72vh,760px);border:1px solid #e6ece9;border-radius:14px;background:#f8faf9}
+
+/* WeMuslim-inspired polish */
+body{background:#f3f7f5;color:#1e2b28}
+.hero{background:linear-gradient(135deg,#0f6a4f 0%,#0a4d3a 60%,#083d2f 100%);padding:18px 0 22px}
+.brand-name{font-size:34px;margin:2px 0}
+.brand-tagline{opacity:.9;font-size:14px}
+.next-prayer-card{background:linear-gradient(160deg,#118a62,#0b5f45);border-radius:28px;padding:26px 20px;margin:14px 0;box-shadow:0 14px 34px rgba(11,95,69,.25)}
+.next-name{font-size:44px}
+.countdown{font-size:42px}
+.countdown-wrap{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12)}
+.card{border-radius:22px;border:1px solid #e6eeea;box-shadow:0 6px 18px rgba(20,40,34,.04)}
+.prayer-row{padding:14px 10px;border-bottom:1px solid #eef3f1}
+.prayer-row:last-child{border-bottom:none}
+.prayer-row.is-next{background:#eef8f3;border-radius:14px;border:1px solid #cfe8da}
+.prayer-time{font-weight:700;color:#174c3b;font-size:18px}
+.status-badge{border-radius:999px;padding:6px 10px;font-size:12px}
+.status-badge.done{background:#e8f7ef;color:#1f7a55}
+.status-badge.missed{background:#fdeeee;color:#c44b4b}
+.status-badge.pending{background:#f5f7f6;color:#6b7c77}
+.pray-toggle{border-radius:999px;padding:8px 14px;border:1px solid #cfe0d8;background:#fff;color:#1a5a45;font-weight:700;cursor:pointer;font:inherit;font-size:13px}
+.pray-toggle.is-done{background:#1f8f63;color:#fff;border-color:#1f8f63}
+.section-title{color:#163d31;font-size:24px;margin:0}
+.section-sub{color:#6a7b76}
+.quran-card{background:linear-gradient(180deg,#fbfefd,#f2f8f5)}
+.tasbih-tap{background:linear-gradient(180deg,#1a9a6c,#0f6a4f)}
+.footer{padding:28px 0 40px;color:#6a7b76}
+@media (max-width:640px){.next-name{font-size:36px}.countdown{font-size:34px}}
