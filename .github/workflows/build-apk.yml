@@ -41,6 +41,8 @@ jobs:
           mkdir -p www/assets
           cp index.html sw.js manifest.webmanifest www/
           cp -r assets/* www/assets/
+          mkdir -p www/assets/quran
+          curl -L -o www/assets/quran/quran.pdf "https://www.pdfquran.com/download/arabic/standard1-quran.pdf"
 
       - name: Sync Capacitor Android
         run: |
