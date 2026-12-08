@@ -1068,3 +1068,71 @@ select.field-input { cursor: pointer; }
   .tasbih-actions { width: 100%; }
   .tasbih-actions .btn-secondary { width: 100%; }
 }
+
+/* === Fix/append for working UI === */
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font:inherit}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.btn-notif{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font:inherit}
+.btn-notif:hover{background:rgba(255,255,255,.16)}
+.btn-notif.is-on{background:rgba(74,222,128,.18);border-color:rgba(74,222,128,.5)}
+.btn-notif.is-denied{background:rgba(248,113,113,.15);border-color:rgba(248,113,113,.4)}
+
+.next-prayer-card{background:linear-gradient(180deg,#0f3d2e,#16543f);color:#fff;border-radius:24px;padding:28px 22px;margin:16px 0;box-shadow:0 10px 30px rgba(15,61,46,.18);text-align:center}
+.next-label{opacity:.85;margin:0 0 6px;font-size:14px}
+.next-name{font-size:40px;margin:0;font-family:"Amiri",serif}
+.next-time{font-size:20px;margin:6px 0 14px;opacity:.95}
+.countdown-wrap{background:rgba(255,255,255,.1);border-radius:16px;padding:14px;margin:10px auto;max-width:320px}
+.countdown-label{margin:0;font-size:13px;opacity:.85}
+.countdown{margin:6px 0 0;font-size:36px;font-weight:800;letter-spacing:1px;direction:ltr}
+.progress-wrap{margin-top:18px;text-align:right}
+.progress-head{display:flex;justify-content:space-between;font-size:13px;opacity:.9;margin-bottom:8px}
+.progress-track{height:10px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden}
+.progress-bar{height:100%;background:#d6b25e;border-radius:999px;width:0%;transition:width .3s}
+.date-row{margin-top:16px;font-size:13px;opacity:.9;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.date-sep{opacity:.6}
+
+.quran-card-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.quran-text{flex:1;min-width:220px}
+.quran-cover-link{display:block}
+.quran-cover{width:160px;max-width:40vw;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.12);display:block}
+.quran-open-btn{display:inline-block;margin-top:12px;text-decoration:none}
+
+.tasbih-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:space-between}
+.tasbih-counter{background:#f3f8f6;border:1px solid #e3ece8;border-radius:20px;padding:18px 28px;text-align:center;min-width:140px}
+.tasbih-count{font-size:44px;font-weight:800;color:#0f3d2e;margin:0;line-height:1}
+.tasbih-count-label{margin:8px 0 0;color:#5f726c;font-size:14px}
+.tasbih-controls{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.tasbih-tap{width:130px;height:130px;border-radius:50%;border:none;background:linear-gradient(180deg,#1a6a52,#0f3d2e);color:#fff;font-size:28px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 10px 24px rgba(15,61,46,.25);transition:transform .06s}
+.tasbih-tap:active{transform:scale(.97)}
+.tasbih-target-wrap{min-width:100px}
+
+.banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:500;display:flex;justify-content:center}
+.banner[hidden]{display:none !important}
+.banner-inner{max-width:860px;width:100%;background:#173f33;color:#fff;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.banner-icon{font-size:20px}
+.banner-text{margin:0;flex:1;line-height:1.7}
+.banner-action{background:#d6b25e;color:#1a2a22;border:none;padding:8px 12px;border-radius:10px;font:inherit;cursor:pointer;font-weight:700}
+.banner-close{background:transparent;border:none;color:#fff;font-size:24px;cursor:pointer;line-height:1;padding:0 4px}
+
+.modal[hidden]{display:none !important}
+.modal{position:fixed;inset:0;z-index:600;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.modal-card{position:relative;background:#fff;border-radius:24px;padding:28px 22px;max-width:460px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal-icon{font-size:40px;margin-bottom:8px}
+.modal-eyebrow{color:#6a7a75;margin:0 0 6px}
+.modal-title{margin:0 0 10px;font-size:28px;color:#153d31;font-family:"Amiri",serif}
+.modal-body{margin:0 0 18px;color:#44524e;line-height:1.9}
+.modal-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.modal-close{position:absolute;top:10px;left:12px;background:transparent;border:none;font-size:28px;color:#667;cursor:pointer}
+
+.settings-msg{margin-top:10px;padding:10px 12px;border-radius:10px;display:none;line-height:1.7}
+.settings-msg.show{display:block}
+.settings-msg.success{background:#ecf8f1;color:#1f6a4a}
+.settings-msg.error{background:#fdeeee;color:#a33a3a}
+
+@media (max-width:640px){
+  .next-name{font-size:32px}
+  .countdown{font-size:30px}
+  .tasbih-tap{width:110px;height:110px;font-size:24px}
+  .quran-cover{width:130px}
+}
