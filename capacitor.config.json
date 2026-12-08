@@ -1,0 +1,15 @@
+﻿{
+  "appId": "com.salati.prayer",
+  "appName": "صلاتي",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_launcher",
+      "iconColor": "#0f6a4f"
+    }
+  }
+}

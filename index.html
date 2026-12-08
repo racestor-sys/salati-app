@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f6a4f">
+  <meta name="description" content="تطبيق مواقيت الصلاة - اعرف مواقيت الصلاة، واستقبل تنبيهات قبل الأذان وبعده، وافتح المصحف الشريف PDF.">
+  <title>صلاتي | مواقيت الصلاة والتذكير</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f6a4f'/%3E%3Cpath d='M32 12l3 8 8 1-6 6 2 9-7-5-7 5 2-9-6-6 8-1z' fill='%23f4d37a'/%3E%3Cpath d='M20 42h24v4H20z' fill='%23f4d37a' opacity='.9'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <span class="glow glow-a"></span>
+    <span class="glow glow-b"></span>
+    <span class="pattern"></span>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" width="28" height="28">
+            <path d="M12 3l1.8 4.7 5 .4-3.9 3.3 1.2 4.9L12 13.7 7.9 16.3l1.2-4.9L5.2 8.1l5-.4L12 3z" fill="currentColor"/>
+            <path d="M6 19h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <p class="brand-name">صلاتي</p>
+          <p class="brand-sub">مواقيتك.. صلاتك.. في وقتها</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="refreshBtn" title="تحديث المواقيت" aria-label="تحديث المواقيت">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M20 12a8 8 0 0 0-13.66-5.66L4 9m0 3a8 8 0 0 0 13.66 5.66L20 15"/>
+          </svg>
+        </button>
+        <button class="pill-btn pill-btn-secondary" id="installBtn" hidden>تثبيت التطبيق</button>
+        <button class="pill-btn" id="notifPermissionBtn">
+          <span class="dot" id="notifDot"></span>
+          <span id="notifBtnText">تفعيل الإشعارات</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Notification CTA -->
+    <div class="notif-cta" id="notifCta" hidden>
+      <div class="notif-cta-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a6 6 0 0 0-6 6v3.5l-1.5 2.5h15L18 12.5V9a6 6 0 0 0-6-6z"/><path d="M9 18a3 3 0 0 0 6 0"/></svg>
+      </div>
+      <div class="notif-cta-body">
+        <p class="notif-cta-title">فعّل الإشعارات عشان يوصلك التذكير بالصلاة</p>
+        <p class="notif-cta-text">التطبيق يذكرك قبل الصلاة بالوقت الذي تختاره، وعند الأذان، ويسألك "هل صليت؟" — فعل الإشعارات مرة واحدة.</p>
+      </div>
+      <button class="btn-primary notif-cta-btn" id="notifCtaBtn">تفعيل الإشعارات</button>
+    </div>
+
+    <!-- Hero / Next Prayer -->
+    <section class="hero card">
+      <div class="hero-main">
+        <p class="eyebrow">الصلاة القادمة</p>
+        <h1 class="next-prayer-name" id="nextPrayerName">—</h1>
+        <p class="next-prayer-time" id="nextPrayerTime">تحميل المواقيت...</p>
+        <div class="countdown" id="countdown">
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cdHours">00</span>
+            <span class="countdown-label">ساعة</span>
+          </div>
+          <span class="countdown-sep">:</span>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cdMinutes">00</span>
+            <span class="countdown-label">دقيقة</span>
+          </div>
+          <span class="countdown-sep">:</span>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cdSeconds">00</span>
+            <span class="countdown-label">ثانية</span>
+          </div>
+        </div>
+        <p class="hero-note" id="heroNote">سيتم تذكيرك قبل الصلاة بالوقت الذي تحدده بإذن الله.</p>
+      </div>
+      <div class="hero-side">
+        <div class="date-card">
+          <p class="date-label">التاريخ</p>
+          <p class="date-hijri" id="hijriDate">—</p>
+          <p class="date-greg" id="gregDate">—</p>
+        </div>
+        <div class="location-card">
+          <div class="location-row">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.7"/>
+            </svg>
+            <div>
+              <p class="location-label">موقعك</p>
+              <p class="location-name" id="locationName">جارٍ تحديد الموقع...</p>
+            </div>
+          </div>
+          <button class="link-btn" id="changeLocationBtn">تغيير الموقع</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quran Card (Heart of the app) -->
+    <section class="quran-section" id="quran">
+      <div class="section-head section-head-center">
+        <p class="eyebrow">قلب التطبيق</p>
+        <h2 class="section-title">المصحف الشريف</h2>
+        <p class="section-sub">اضغط على المصحف لفتح القرآن الكريم كامل (PDF)</p>
+      </div>
+
+      <button class="mushaf-card" id="openMushafBtn" aria-label="فتح المصحف الشريف PDF">
+        <div class="mushaf-glow" aria-hidden="true"></div>
+        <div class="mushaf-frame">
+          <div class="mushaf-top">
+            <span class="mushaf-ornament"></span>
+            <span class="mushaf-bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</span>
+            <span class="mushaf-ornament"></span>
+          </div>
+
+          <div class="mushaf-cover">
+            <div class="mushaf-cover-inner">
+              <div class="mushaf-arch">
+                <div class="mushaf-arch-inner">
+                  <p class="mushaf-title-ar">القرآن الكريم</p>
+                  <div class="mushaf-emblem" aria-hidden="true">
+                    <svg viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <linearGradient id="gold" x1="0" x2="1" y1="0" y2="1">
+                          <stop offset="0%" stop-color="#f9e7a8"/>
+                          <stop offset="50%" stop-color="#e7c86a"/>
+                          <stop offset="100%" stop-color="#c9a23a"/>
+                        </linearGradient>
+                      </defs>
+                      <circle cx="60" cy="60" r="46" fill="none" stroke="url(#gold)" stroke-width="2"/>
+                      <circle cx="60" cy="60" r="38" fill="none" stroke="url(#gold)" stroke-width="1" opacity=".7"/>
+                      <path d="M60 20l6 12 13 2-9.5 9 2.5 13-12-6.5L48 56l2.5-13L41 34l13-2 6-12z" fill="url(#gold)"/>
+                      <path d="M35 74h50M40 82h40" stroke="url(#gold)" stroke-width="2" stroke-linecap="round"/>
+                      <path d="M60 88c-8 0-14-4-18-10 5 2 11 3 18 3s13-1 18-3c-4 6-10 10-18 10z" fill="url(#gold)" opacity=".9"/>
+                    </svg>
+                  </div>
+                  <p class="mushaf-title-sub">المصحف الشريف كامل</p>
+                  <p class="mushaf-title-sub2">رواية حفص عن عاصم</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mushaf-bottom">
+            <span class="mushaf-open-tag">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+              اضغط لفتح المصحف
+            </span>
+          </div>
+        </div>
+      </button>
+      <p class="quran-note">يُفتح المصحف في تبويب جديد بصيغة PDF لسهولة القراءة والتحميل.</p>
+    </section>
+    <!-- Prayer Times -->
+    <section class="prayers-section" id="prayers">
+      <div class="section-head row-between">
+        <div>
+          <p class="eyebrow">مواقيت اليوم</p>
+          <h2 class="section-title">مواقيت الصلاة</h2>
+          <p class="section-sub">تابع مواقيت اليوم وعلّم الصلوات التي أديتها.</p>
+        </div>
+        <div class="day-progress" id="dayProgressWrap">
+          <span class="day-progress-text" id="dayProgressText">0 / 5</span>
+          <span class="day-progress-label">صلوات مكتملة</span>
+        </div>
+      </div>
+
+      <div class="prayers-list" id="prayersList">
+        <!-- injected by JS -->
+      </div>
+    </section>
+
+    <!-- Reminders info -->
+    <section class="reminders-section">
+      <div class="section-head">
+        <p class="eyebrow">التذكيرات</p>
+        <h2 class="section-title">كيف يعمل التذكير؟</h2>
+      </div>
+      <div class="reminders-grid">
+        <div class="reminder-card">
+          <div class="reminder-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg>
+          </div>
+          <h3>قبل الأذان (وقت تختاره)</h3>
+          <p>يوصلك تنبيه قبل الصلاة بالوقت الذي تحدده (افتراضي 30 دقيقة): "لو ما صليتش قوم صلي".</p>
+        </div>
+        <div class="reminder-card">
+          <div class="reminder-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+          <h3>عند وقت الصلاة</h3>
+          <p>يوصلك تنبيه بدخول وقت الصلاة حتى لا تفوّت الأذان.</p>
+        </div>
+        <div class="reminder-card">
+          <div class="reminder-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <h3>هل صليت؟</h3>
+          <p>بعد الأذان يصلك سؤال "هل صليت؟" لتؤكد وتتابع صلاتك يوميًا.</p>
+        </div>
+      </div>
+      <p class="reminders-note" id="notifStatusNote">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="vertical-align:-3px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span id="notifStatusText">فعّل الإشعارات ليصلك التذكير حتى وأنت تتصفح.</span>
+      </p>
+    </section>
+
+    <!-- Tasbih -->
+    <section class="tasbih-section card" id="tasbih">
+      <div class="section-head row-between">
+        <div>
+          <p class="eyebrow">السبحة</p>
+          <h2 class="section-title">سبحة الذكر</h2>
+          <p class="section-sub" id="tasbihDedication">اجعل ذكرك صدقة جارية.</p>
+        </div>
+        <div class="tasbih-target-wrap">
+          <label class="field-label" for="tasbihTarget">الهدف</label>
+          <select class="field-input tasbih-target" id="tasbihTarget">
+            <option value="33">33</option>
+            <option value="100" selected>100</option>
+            <option value="0">بدون هدف</option>
+          </select>
+        </div>
+      </div>
+      <div class="tasbih-body">
+        <div class="tasbih-counter">
+          <p class="tasbih-count" id="tasbihCount">0</p>
+          <p class="tasbih-label" id="tasbihLabel">من 100</p>
+        </div>
+        <button class="tasbih-btn" id="tasbihBtn" aria-label="تسبيح">
+          <span class="tasbih-btn-inner">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>سَبِّح</span>
+          </span>
+        </button>
+        <div class="tasbih-actions">
+          <button class="btn-secondary" id="tasbihResetBtn">تصفير</button>
+        </div>
+      </div>
+      <p class="tasbih-phrase" id="tasbihPhrase">سبحان الله · الحمد لله · لا إله إلا الله · الله أكبر</p>
+    </section>
+
+    <!-- Location settings (inline panel) -->
+    <section class="settings-section card" id="locationPanel" hidden>
+      <div class="section-head row-between">
+        <div>
+          <p class="eyebrow">الإعدادات</p>
+          <h2 class="section-title">تحديد الموقع</h2>
+          <p class="section-sub">اختر مدينتك يدويًا أو استخدم موقعك الحالي.</p>
+        </div>
+        <button class="icon-btn" id="closeLocationBtn" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="settings-grid">
+        <div class="field">
+          <label class="field-label" for="cityInput">المدينة</label>
+          <input class="field-input" id="cityInput" type="text" placeholder="مثال: Cairo" value="Cairo">
+        </div>
+        <div class="field">
+          <label class="field-label" for="countryInput">الدولة</label>
+          <input class="field-input" id="countryInput" type="text" placeholder="مثال: Egypt" value="Egypt">
+        </div>
+        <div class="field">
+          <label class="field-label" for="methodSelect">طريقة الحساب</label>
+          <select class="field-input" id="methodSelect">
+            <option value="5" selected>الهيئة المصرية العامة للمساحة (مصر)</option>
+            <option value="4">أم القرى (مكة)</option>
+            <option value="3">رابطة العالم الإسلامي</option>
+            <option value="2">ISNA (أمريكا الشمالية)</option>
+            <option value="1">جامعة كراتشي</option>
+            <option value="8">الخليج</option>
+            <option value="12">فرنسا (UOIF)</option>
+            <option value="13">تركيا (Diyanet)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="reminderMinutesInput">التذكير قبل الصلاة (بالدقائق)</label>
+          <input class="field-input" id="reminderMinutesInput" type="number" min="5" max="120" step="5" value="30" placeholder="30">
+        </div>
+        <div class="field field-wide">
+          <label class="field-label" for="dedicationInput">إهداء الثواب / اسم المرحوم (اختياري)</label>
+          <input class="field-input" id="dedicationInput" type="text" placeholder="مثال: صدقة جارية عن المرحوم/ة ..." maxlength="80">
+        </div>
+      </div>
+      <div class="settings-actions">
+        <button class="btn-primary" id="saveLocationBtn">حفظ الإعدادات وتحديث المواقيت</button>
+        <button class="btn-secondary" id="useGpsBtn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.7"/></svg>
+          تحديد موقعي تلقائيًا
+        </button>
+      </div>
+      <p class="settings-hint" id="locationHint">يتم حفظ الإعدادات على جهازك تلقائيًا.</p>
+    </section>
+  </main>
+
+  <!-- Prayer prompt modal -->
+  <div class="modal" id="prayerModal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-icon">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3M12 18v3M4.2 7.2l2.1 2.1M17.7 14.7l2.1 2.1M3 12h3M18 12h3M4.2 16.8l2.1-2.1M17.7 9.3l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg>
+      </div>
+      <p class="modal-eyebrow">تذكير بالصلاة</p>
+      <h3 class="modal-title" id="modalTitle">هل صليت صلاة الظهر؟</h3>
+      <p class="modal-body" id="modalBody">لا تؤخر الصلاة عن وقتها. قم وصلِّ الآن إن لم تكن قد صليت.</p>
+      <div class="modal-actions">
+        <button class="btn-primary" id="modalPrayedBtn">نعم، صليتها</button>
+        <button class="btn-secondary" id="modalLaterBtn">لم أصلِّ بعد</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">صلاتي</p>
+      <p class="footer-text">"إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا"</p>
+      <p class="footer-meta">المواقيت يتم جلبها من Aladhan API ويمكن تعديل المدينة وطريقة الحساب من الإعدادات.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
+
+
+
+
+
+
