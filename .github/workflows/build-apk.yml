@@ -1,72 +1,72 @@
+name: Build Android APK
 
-
-على:
-  سير العمل_الإرسال:
-  ادفع:
-    الفروع: [الرئيسية]
-    المسارات:
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
       - 'index.html'
-      - 'الأصول/**'
+      - 'assets/**'
       - 'sw.js'
       - 'manifest.webmanifest'
       - 'capacitor.config.json'
       - 'package.json'
       - '.github/workflows/build-apk.yml'
 
-الوظائف:
-  ملف APK للبناء:
-    يعمل على: ubuntu-latest
-    الخطوات:
-      - الاسم: الخروج
-        الاستخدامات: الإجراءات/checkout@v4
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - الاسم: عقدة الإعداد
-        الاستخدامات: الإجراءات/setup-node@v4
-        مع:
-          إصدار العقدة: '20'
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
 
-      - الاسم: إعداد جافا
-        الاستخدامات: الإجراءات/setup-java@v4
-        مع:
-          التوزيع: 'تيمورين'
-          إصدار جافا: '17'
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
 
-      - الاسم: إعداد Android SDK
-        الاستخدامات: android-actions/setup-android@v3
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
 
-      - الاسم: تثبيت التبعيات
-        يجري: |
-          تثبيت npm
+      - name: Install dependencies
+        run: |
+          npm install
 
-      - الاسم: إعداد أصول الويب
-        يجري: |
+      - name: Prepare web assets
+        run: |
           rm -rf www
           mkdir -p www/assets
           cp index.html sw.js manifest.webmanifest www/
-          cp -r الأصول/* www/الأصول/
+          cp -r assets/* www/assets/
 
-      - الاسم: مكثف المزامنة أندرويد
-        يجري: |
-          npx cap إضافة أندرويد || صحيح
-          مزامنة غطاء npx لنظام Android
+      - name: Sync Capacitor Android
+        run: |
+          npx cap add android || true
+          npx cap sync android
 
-      - الاسم: تصحيح أذونات Android للإشعارات
-        يجري: |
+      - name: Patch Android permissions for notifications
+        run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
-          إذا [ -f "$MANIFEST" ]; إذن
-            grep -q 'POST_NOTIFICATIONS' "$MANIFEST" || sed -i 's|</manifest>| <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n <uses-permission android:name="android.permission.VIBRATE" />\n</manifest>|' "$MANIFEST"
-            صدى "تم تصحيح البيان"
-            grep "uses-permission" "$MANIFEST" || صحيح
-          فاي
+          if [ -f "$MANIFEST" ]; then
+            grep -q 'POST_NOTIFICATIONS' "$MANIFEST" || sed -i 's|</manifest>|    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.VIBRATE" />\n</manifest>|' "$MANIFEST"
+            echo "Manifest patched"
+            grep "uses-permission" "$MANIFEST" || true
+          fi
 
-      - الاسم: إنشاء ملف APK لتصحيح الأخطاء
-        دليل العمل: أندرويد
-        يجري: |
+      - name: Build debug APK
+        working-directory: android
+        run: |
           chmod +x ./gradlew
           ./gradlew assembleDebug
 
-      - الاسم: تحميل ملف APK
-        الاستخدامات: الإجراءات/upload-artifact@v4
-        مع:
-          الاسم: salati-debug-apk
-          المسار: android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: salati-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
